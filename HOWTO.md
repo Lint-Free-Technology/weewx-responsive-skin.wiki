@@ -1,4 +1,2 @@
-## HOWTO
-
 [[Australian 'Search' Extensions]]
 
