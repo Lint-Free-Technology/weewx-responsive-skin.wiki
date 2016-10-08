@@ -88,16 +88,16 @@ $FC.getNode('forecast-period',index=0).getNode('element',type="air_temperature_m
 ```
 
 The following is to be noted on the XML wrapper code
-* * * *If the child item is individual then you should be able to access directly using the usual dot code format. The first example above shows this.
-* * * *If the child item is one of multiple, then you will need to use *getNode* with the item name and a search. The second example above shows this.
-* * * *If using dot code format, and the XML node/item has a dash '-' in the name, you will need to access via a double underscore '__'. 
+* If the child item is individual then you should be able to access directly using the usual dot code format. The first example above shows this.
+* If the child item is one of multiple, then you will need to use *getNode* with the item name and a search. The second example above shows this.
+* If using dot code format, and the XML node/item has a dash '-' in the name, you will need to access via a double underscore '__'. 
 
 The following is to be noted on the search extension code in relation to downloading the XML files
-* * * *A default cache location of **/var/lib/weewx/aussearch** is used. YOu can adjust that in your skin.conf file.
-* * * *The XML value of **next-routine-issue-time-local** under **amoc** is used to kick off downloading the next update of the forecast file after a staleness time to allow for a delay in the file being generated.
-* * * *Adhoc updates of forecasts are sometimes provided by BOM. The code does not handle these at the moment as this would require constant checking of the file and not allowing the caching mechanism used.
+* A default cache location of **/var/lib/weewx/aussearch** is used. YOu can adjust that in your skin.conf file.
+* The XML value of **next-routine-issue-time-local** under **amoc** is used to kick off downloading the next update of the forecast file after a staleness time to allow for a delay in the file being generated.
+* Adhoc updates of forecasts are sometimes provided by BOM. The code does not handle these at the moment as this would require constant checking of the file and not allowing the caching mechanism used.
 
 For more examples look at the forecast code included in the **Responsive** skin.
 
 ##TODO
-* * * *Allow for localisation away from **Sydney**. This includes the _Feels Like_, XML file cache code etc.
+* Allow for localisation away from **Sydney**. This includes the _Feels Like_, XML file cache code etc.
