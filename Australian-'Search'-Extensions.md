@@ -10,7 +10,7 @@ Once _aussearch.py_ is part of your weewx installation, your skins will be able 
 
 The _Feels Like_ extension allows for translating the apparent temperature into a description. From weewx version 3.5 onwards, the observation **appTemp** is calculated from **temperature**, **humidity** and **wind**.
 
-_Feels Like_ text is derived from the Australian Bureau of Meteorology (BOM) standard text. See [BOM Weather Words](bom.gov.au/info/wwords) and select the **Temperature** tab. **NOTE**: The current implementation is only for **Sydney** using apparent temperature values for **Coast and ranges south of tropics** or **South of 33° S plus ranges**. Contributions to improve code welcome.
+_Feels Like_ text is derived from the Australian Bureau of Meteorology (BOM) standard text. See [BOM Weather Words](http://bom.gov.au/info/wwords) and select the **Temperature** tab. **NOTE**: The current implementation is only for **Sydney** using apparent temperature values for **Coast and ranges south of tropics** or **South of 33° S plus ranges**. Contributions to improve code welcome.
 
 You can get the _Feels Like_ text for an apparent temperature using the **appTemp** as follows
 
@@ -93,7 +93,7 @@ The following is to be noted on the XML wrapper code
 * If using dot code format, and the XML node/item has a dash '-' in the name, you will need to access via a double underscore '__'. 
 
 The following is to be noted on the search extension code in relation to downloading the XML files
-* A default cache location of **/var/lib/weewx/aussearch** is used. YOu can adjust that in your skin.conf file.
+* A default cache location of **/var/lib/weewx/aussearch** is used. You can adjust that in your skin.conf file.
 * The XML value of **next-routine-issue-time-local** under **amoc** is used to kick off downloading the next update of the forecast file after a staleness time to allow for a delay in the file being generated.
 * Adhoc updates of forecasts are sometimes provided by BOM. The code does not handle these at the moment as this would require constant checking of the file and not allowing the caching mechanism used.
 
