@@ -26,7 +26,7 @@ The forecast part of the 'search' extensions is a simple wrapper of the BOM fore
 
 ###Forecast File
 
-**LOCALISATIONS NOW COMPLETE - THE REST OF THE WIKI IS OUT OF DATE AND WILL BE UPDATED SOON **
+**LOCALISATIONS NOW COMPLETE - THE REST OF THE WIKI IS OUT OF DATE AND WILL BE UPDATED SOON**
 
 You will need to find the forecast XML file for your area. The best way to do this is to go to the forecast page for your area and find the **Product derived from** statement. For **Parramatta** the forecast page is <http://www.bom.gov.au/nsw/forecasts/parramatta.shtml> where you will fine **Product derived from IDN11060 and IDN10064**
 
