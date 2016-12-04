@@ -26,6 +26,8 @@ The forecast part of the 'search' extensions is a simple wrapper of the BOM fore
 
 ###Forecast File
 
+**LOCALISATIONS NOW COMPLETE - THE REST OF THE WIKI IS OUT OF DATE AND WILL BE UPDATED SOON **
+
 You will need to find the forecast XML file for your area. The best way to do this is to go to the forecast page for your area and find the **Product derived from** statement. For **Parramatta** the forecast page is <http://www.bom.gov.au/nsw/forecasts/parramatta.shtml> where you will fine **Product derived from IDN11060 and IDN10064**
 
 Go to the BOM FTP Site <ftp://ftp.bom.gov.au/anon/gen/fwo> and find the XML file that corresponds to file ID that you require. For Parramatta the forecast information comes from both <ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11060.xml> and <ftp://ftp.bom.gov.au/anon/gen/fwo/IDN10064.xml>.
@@ -98,6 +100,3 @@ The following is to be noted on the search extension code in relation to downloa
 * Adhoc updates of forecasts are sometimes provided by BOM. The code does not handle these at the moment as this would require constant checking of the file and not allowing the caching mechanism used.
 
 For more examples look at the forecast code included in the **Responsive** skin.
-
-##TODO
-* Allow for localisation away from **Sydney**. This includes the _Feels Like_, XML file cache code etc.
