@@ -10,7 +10,25 @@ Once _aussearch.py_ is part of your weewx installation, your skins will be able 
 
 The _Feels Like_ extension allows for translating the apparent temperature into a description. From weewx version 3.5 onwards, the observation **appTemp** is calculated from **temperature**, **humidity** and **wind**.
 
-_Feels Like_ text is derived from the Australian Bureau of Meteorology (BOM) standard text. See [BOM Weather Words](http://bom.gov.au/info/wwords) and select the **Temperature** tab. **NOTE**: The current implementation is only for **Sydney** using apparent temperature values for **Coast and ranges south of tropics** or **South of 33° S plus ranges**. Contributions to improve code welcome.
+_Feels Like_ text is derived from the Australian Bureau of Meteorology (BOM) standard text. See [BOM Weather Words](http://bom.gov.au/info/wwords) and select the **Temperature** tab. You will see that there are different words use for different climatic areas at different times of the year. The _Feels Like_ extension allows for all by using a localisation via _skin.conf_. The _skin.conf_ shown below is from the Responsive Skin and has details of how the localisation works. It is best to review this configuration information while having the [BOM Weather Words](http://bom.gov.au/info/wwords) handy.
+
+   ```
+[[feelslike]]
+    # Set feelslike parameters
+    #
+    # A list of 4 settings - DaySummer, NightSummer, DayWinter, NightWinter.
+    #
+    # DaySummer one of: DaySummerCoastRanges, DaySummerInlandPlains, DaySummerTropics
+    # NightSummer one of: NightSummerSouthRanges, NightSummerNorth, NightSummerTropics
+    # DayWinter one of: DayWinterSouthRanges, DayWinterNorth, DayWinterTropics
+    # NightWinter one of: NightWinterSouthRanges, NightWinterNorth, NightWinterTropics
+    #
+    # See http://www.bom.gov.au/info/wwords/, 'Temperature' tab.
+    # Default is that for Sydney i.e...
+    # feelslikeLocal = DaySummerCoastRanges, NightSummerSouthRanges, DayWinterSouthRanges, NightWinterSouthRanges
+
+    feelslikeLocal = DaySummerCoastRanges, NightSummerSouthRanges, DayWinterSouthRanges, NightWinterSouthRanges
+```
 
 You can get the _Feels Like_ text for an apparent temperature using the **appTemp** as follows
 
@@ -18,35 +36,111 @@ You can get the _Feels Like_ text for an apparent temperature using the **appTem
 $aus.feelslike($day.appTemp.max.raw, $day.appTemp.maxtime.raw)
 ```
 
-The _feelslike_ search function takes in the apparent temperature, and the time of day for that temperature. the above code is for the _Feels Like_ text for the maximum apparent temperature or the day.
+The _feelslike_ search function takes in the apparent temperature, and the time of day for that temperature. The above code is for the _Feels Like_ text for the maximum apparent temperature or the day.
 
 ##Forecast
 
-The forecast part of the 'search' extensions is a simple wrapper of the BOM forecast XML files. At the current time the implementation has been enough to support forecast information for **Parramatta** in an attempt to mimic the BOM forecast page for **Parramatta**. If you need to implement forecast for another area, some trial and error may need to take place. Adjusting for another area in Sydney should be straightforward with just inspection the forecast XML files described below and changing the required area. If you need to get forecast information for another area of Australia, then you may need to search through the BOM XML files for the correct file. Some guidance is given below, but this may not be extensive.
+The forecast part of the 'search' extensions is a simple wrapper of the BOM forecast XML files. The extension now allows for localisation via _skin.conf_ without any changes to template files.
 
-###Forecast File
+###Localities file
 
-**LOCALISATIONS NOW COMPLETE - THE REST OF THE WIKI IS OUT OF DATE AND WILL BE UPDATED SOON**
-
-You will need to find the forecast XML file for your area. The best way to do this is to go to the forecast page for your area and find the **Product derived from** statement. For **Parramatta** the forecast page is <http://www.bom.gov.au/nsw/forecasts/parramatta.shtml> where you will fine **Product derived from IDN11060 and IDN10064**
-
-Go to the BOM FTP Site <ftp://ftp.bom.gov.au/anon/gen/fwo> and find the XML file that corresponds to file ID that you require. For Parramatta the forecast information comes from both <ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11060.xml> and <ftp://ftp.bom.gov.au/anon/gen/fwo/IDN10064.xml>.
-
-You will need to inspect the files and see what information they provide. Once you are happy that you will use the files, they go in your _skin.conf_ file like shown below. The key you give defines how that file will be available in your skin template.
+Each state has a localities file. The _skin.conf_ for the Responsive Skin includes localities files for all states as shown below. Uncomment out your state. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly.
 
    ```
-[AusSearch]
-    ...   
-    [[xml_files]]
-        # Find your forecast at BOM
-        # aussearch extension then makes XML available for cheetah
-        NSWMETRO = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11060.xml
-        SYDNEY = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN10064.xml
+[[xml_files]]
+    # Localities files
+    # Inspect file to find your locality
+    # Look for XML Node <area type="location" description="<locality>">
+    # or go to http://www.bom.gov.au/<state>/forecasts/map7day.shtml
+    NSW = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11060.xml
+    #VIC = ftp://ftp.bom.gov.au/anon/gen/fwo/IDV10753.xml
+    #QLD = ftp://ftp.bom.gov.au/anon/gen/fwo/IDQ11295.xml
+    #SA =  ftp://ftp.bom.gov.au/anon/gen/fwo/IDS10044.xml
+    #WA =  ftp://ftp.bom.gov.au/anon/gen/fwo/IDW14199.xml
+    #TAS = ftp://ftp.bom.gov.au/anon/gen/fwo/IDT16710.xml
+    #ACT = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11060.xml
+    #NT =  ftp://ftp.bom.gov.au/anon/gen/fwo/IDD10207.xml
 ```
 
-In the above example, **$aus.NSWMETRO** and **$aus.SYDNEY** will be available as base tags in your skin templates.
+You need to specify the localities file to use in the \[\[local\]\] section in _skin.conf_
 
-From here, the XML wrapper portion of the search extension is providing mapping from XML to the forecast components required. Some examples are given below.
+   ```
+[[local]]
+...
+    # Set Forecast Locality file from list in xml_files config node
+    # Used for forecast summary on homepage and Full Forecast page
+    FC_LOCAL = NSW
+```
+
+You then need to specify your _locality_. The comments in the configuration above gives a clue to this. You can either inspect the file to look for your _locality_ or go to your state forecast map page to see what localities are available. Once you have found your _locality_ you then set it in the \[\[localities\]\] section of _skin.conf_. (Forecast map links: [NSW](http://www.bom.gov.au/nsw/forecasts/map7day.shtml) - [VIC](http://www.bom.gov.au/vic/forecasts/map7day.shtml) - [QLD](http://www.bom.gov.au/qld/forecasts/map7day.shtml) - [SA](http://www.bom.gov.au/sa/forecasts/map7day.shtml) - [WA](http://www.bom.gov.au/wa/forecasts/map7day.shtml) - [TAS](http://www.bom.gov.au/tas/forecasts/map7day.shtml) - [ACT](http://www.bom.gov.au/act/forecasts/map7day.shtml) - [NT](http://www.bom.gov.au/nt/forecasts/map7day.shtml))
+   ```
+[[localities]]
+    # Set index page locality. One locality which exists in the forecast 
+    # file referenced by FC_LOCAL
+    # Look for XML Node <area type="location" description="<locality>">
+    # Used for forecast summary on homepage and main locality on Full Forecast page
+    # or go to http://www.bom.gov.au/<state>/forecasts/map7day.shtml
+    index_locality = Parramatta
+```
+
+###District file
+
+Each forecast district area has a file. The _skin.conf_ for the Responsive Skin has a number of known files. If yours is not listed use the following procedure to find your district forecast. If yours is listed, review Step 6 below to point template localisations to your file.
+
+1. Navigate to your state district forecast map overview page ([NSW](http://www.bom.gov.au/nsw/forecasts/map.shtml) - [VIC](http://www.bom.gov.au/vic/forecasts/map.shtml) - [QLD](http://www.bom.gov.au/qld/forecasts/map.shtml) - [SA](http://www.bom.gov.au/sa/forecasts/map.shtml) - [WA](http://www.bom.gov.au/wa/forecasts/map.shtml) - [TAS](http://www.bom.gov.au/tas/forecasts/map.shtml) - [ACT](http://www.bom.gov.au/act/forecasts/map.shtml) - [NT](http://www.bom.gov.au/nt/forecasts/map.shtml))
+2. Click on the district you wish to use.
+3. On the district page look for _Product_ at the bottom of the page. Next to product will be a string like identifier such as _IDV17101_.
+4. Craft your district forecast file using the format show below
+
+   ```
+ftp://ftp.bom.gov.au/anon/gen/fwo/<product_id>.xml
+e.g. ftp://ftp.bom.gov.au/anon/gen/fwo/IDV17101.xml
+```
+
+5. Include this in your _skin.conf_ in the \[\[xml_files\]\] section.
+
+6. Specify for **templates** use your **_district_** file by setting **_FC_DISTRICT_** in **_\[\[local\]\]_** in **_skin.conf_**
+
+   ```
+[[xml_files]]
+...
+    # District forecast files (detailed forecasts)
+    # Note that same BOM forecast pages seem to have grandfathered arrangements
+    # When looking for a Disrtict forecast page it should have a district heading
+    # over the detailed forecast text. The ID you want to then try is usually the 
+    # second ID listed at the bottom of the page.
+    #
+    # If you need help send through your location to weather@carlingfordweather.sydney
+    #
+    # The skin.conf hosted on Github has tested forecast districts.
+    # If you find a district not listed and it works OK please send through 
+    # to weather@carlingfordweather.sydney
+
+    # NSW
+    SYDNEY = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN10064.xml
+    #CENTRAL_COAST = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11052.xml
+    #HUNTER = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11026.xml
+    #ILLAWARRA = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11027.xml
+
+    # QLD
+    #CAPRICORNIA = ftp://ftp.bom.gov.au/anon/gen/fwo/IDQ10170.xml
+
+    # SA
+    #ADELAIDE = ftp://ftp.bom.gov.au/anon/gen/fwo/IDS10034.xml
+    #MOUNT_LOFTY_RANGES = ftp://ftp.bom.gov.au/anon/gen/fwo/IDS11041.xml
+...
+[[local]]
+...
+    # Set Forecast District file from list in xml_files config node
+    # Used for Full Forecast page
+    FC_DISTRICT = SYDNEY
+```
+
+###Forecast usage
+
+The Responsive Skin includes summary forecast information on the home page and a full forecast page. On the home page is locality forecast with précis information. This information comes from the *Localities* file described above. The full forecast page includes forecast information for the locality and area, with information coming from both the *Localities* file and *District* files described above.
+
+If you would like to craft your own template files, the few examples below will point you in the right direction.
 
 **XML File**
    ```
@@ -60,16 +154,17 @@ From here, the XML wrapper portion of the search extension is providing mapping 
 
 **Template Usage**
    ```
+    #set $FC = $aus.FC_LOCAL.forecast('area',description=str($aus.index_locality))
     <h6><small>
-    #set $issueDateTime = $aus.NSWMETRO.amoc.issue__time__local.string
-    Forecast for Parramatta<br/>
-    Issued at $dateutil.parser.parse($issueDateTime).strftime("%I:%M%p") $aus.NSWMETRO.amoc.issue__time__local.tz on $dateutil.parser.parse($issueDateTime).strftime("%a %-d %b %Y")
+    #set $issueDateTime = $aus.FC_LOCAL.amoc.issue__time__local.string
+    Forecast for $aus.index_locality<br/>
+    Issued at $dateutil.parser.parse($issueDateTime).strftime("%I:%M%p") $aus.FC_LOCAL.amoc.issue__time__local.tz on $dateutil.parser.parse($issueDateTime).strftime("%a %-d %b %Y")
     </small></h6>
 ```
 
 **XML File**
    ```
-?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
     <forecast>
         <area type="location" description="Parramatta" aac="NSW_PT111" parent-aac="NSW_PW005">
             <forecast-period end-time-utc="2016-10-08T13:00:00Z" start-time-utc="2016-10-07T22:30:40Z" end-time-local="2016-10-09T00:00:00+11:00" start-time-local="2016-10-08T09:30:40+11:00" index="0">
@@ -83,7 +178,7 @@ From here, the XML wrapper portion of the search extension is providing mapping 
 **Template Usage**
    ```
 ...
-#set $FC = $aus.NSWMETRO.forecast('area',description="Parramatta")
+#set $FC = $aus.FC_LOCAL.forecast('area',description=str($aus.index_locality))
 ...
 $FC.getNode('forecast-period',index=0).getNode('element',type="air_temperature_maximum")
 ...
