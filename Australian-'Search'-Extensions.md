@@ -85,7 +85,7 @@ You then need to specify your _locality_. The comments in the configuration abov
 
 ###District file
 
-Each forecast district area has a file. The _skin.conf_ for the Responsive Skin has a number of known files. If yours is not listed use the following procedure to find your district forecast. If yours is listed, review Step 6 below to point template localisations to your file.
+Each forecast district area has a file. The _skin.conf_ for the Responsive Skin has a number of known files. If yours is not listed use the following procedure to find your district forecast. If yours is listed, review Step 6 below to point template localisations to your file. Uncomment out your district. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly.
 
 1. Navigate to your state district forecast map overview page ([NSW](http://www.bom.gov.au/nsw/forecasts/map.shtml) - [VIC](http://www.bom.gov.au/vic/forecasts/map.shtml) - [QLD](http://www.bom.gov.au/qld/forecasts/map.shtml) - [SA](http://www.bom.gov.au/sa/forecasts/map.shtml) - [WA](http://www.bom.gov.au/wa/forecasts/map.shtml) - [TAS](http://www.bom.gov.au/tas/forecasts/map.shtml) - [ACT](http://www.bom.gov.au/act/forecasts/map.shtml) - [NT](http://www.bom.gov.au/nt/forecasts/map.shtml))
 2. Click on the district you wish to use.
@@ -136,7 +136,29 @@ e.g. ftp://ftp.bom.gov.au/anon/gen/fwo/IDV17101.xml
     FC_DISTRICT = SYDNEY
 ```
 
-###Forecast usage
+##Warnings
+
+Each state has a Warning file. The warnings files for each state have been included in the Responsive Skin. Uncomment out your state. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly. Set your state warning file in the \[\[local\]\] as shown below.
+
+   ```
+[[xml_files]]
+...
+    # Warnings Files
+    NSW_WARNINGS = http://www.bom.gov.au/fwo/IDZ00054.warnings_nsw.xml
+    #VIC_WARNINGS = http://www.bom.gov.au/fwo/IDZ00059.warnings_vic.xml
+    #QLD_WARNINGS = http://www.bom.gov.au/fwo/IDZ00056.warnings_qld.xml
+    #WA_WARNINGS = http://www.bom.gov.au/fwo/IDZ00060.warnings_wa.xml
+    #SA_WARNINGS = http://www.bom.gov.au/fwo/IDZ00057.warnings_sa.xml
+    #TAS_WARNINGS = http://www.bom.gov.au/fwo/IDZ00058.warnings_tas.xml
+    #ACT_WARNINGS = http://www.bom.gov.au/fwo/IDZ00054.warnings_nsw.xml
+    #NT_WARNINGS = http://www.bom.gov.au/fwo/IDZ00055.warnings_nt.xml
+...
+[[local]]
+    # Set warning file from list in xml_files config node
+    WARNINGS = NSW_WARNINGS
+``` 
+
+##Forecast usage
 
 The Responsive Skin includes summary forecast information on the home page and a full forecast page. On the home page is locality forecast with précis information. This information comes from the *Localities* file described above. The full forecast page includes forecast information for the locality and area, with information coming from both the *Localities* file and *District* files described above.
 
