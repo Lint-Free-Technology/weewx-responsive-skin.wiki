@@ -1,6 +1,6 @@
 The Weewx Responsive skin has some additional 'search' extensions to allow for display Australia 'Feels Like' description as well as display of BOM forecast information.
 
-###Usage
+### Usage
 
 Copy [aussearch.py](https://github.com/dcapslock/weewx-responsive-skin/blob/master/Aus/aussearch.py) to your weewx _user_ folder. See [Custom code and extensions](http://www.weewx.com/docs/usersguide.htm#Custom_code_or_extensions) in the weewx users guide.
 
@@ -38,11 +38,11 @@ $aus.feelslike($day.appTemp.max.raw, $day.appTemp.maxtime.raw)
 
 The _feelslike_ search function takes in the apparent temperature, and the time of day for that temperature. The above code is for the _Feels Like_ text for the maximum apparent temperature or the day.
 
-##Forecast
+## Forecast
 
 The forecast part of the 'search' extensions is a simple wrapper of the BOM forecast XML files. The extension now allows for localisation via _skin.conf_ without any changes to template files.
 
-###Localities file
+### Localities file
 
 Each state has a localities file. The _skin.conf_ for the Responsive Skin includes localities files for all states as shown below. Uncomment out your state. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly.
 
@@ -83,7 +83,7 @@ You then need to specify your _locality_. The comments in the configuration abov
     index_locality = Parramatta
 ```
 
-###District file
+### District file
 
 Each forecast district area has a file. The _skin.conf_ for the Responsive Skin has a number of known files. If yours is not listed use the following procedure to find your district forecast. If yours is listed, review Step 6 below to point template localisations to your file. Uncomment out your district. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly.
 
@@ -136,7 +136,7 @@ e.g. ftp://ftp.bom.gov.au/anon/gen/fwo/IDV17101.xml
     FC_DISTRICT = SYDNEY
 ```
 
-##Warnings
+## Warnings
 
 Each state has a Warning file. The warnings files for each state have been included in the Responsive Skin. Uncomment out your state. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly. Set your state warning file in the \[\[local\]\] as shown below.
 
@@ -158,7 +158,7 @@ Each state has a Warning file. The warnings files for each state have been inclu
     WARNINGS = NSW_WARNINGS
 ``` 
 
-##Forecast usage
+## Forecast usage
 
 The Responsive Skin includes summary forecast information on the home page and a full forecast page. On the home page is locality forecast with précis information. This information comes from the *Localities* file described above. The full forecast page includes forecast information for the locality and area, with information coming from both the *Localities* file and *District* files described above.
 
