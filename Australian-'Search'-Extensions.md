@@ -91,50 +91,47 @@ Each forecast district area has a file. The _skin.conf_ for the Responsive Skin 
 2. Click on the district you wish to use.
 3. On the district page look for _Product_ at the bottom of the page. Next to product will be a string like identifier such as _IDV17101_.
 4. Craft your district forecast file using the format show below
-
    ```
-ftp://ftp.bom.gov.au/anon/gen/fwo/<product_id>.xml
-e.g. ftp://ftp.bom.gov.au/anon/gen/fwo/IDV17101.xml
-```
-
+   ftp://ftp.bom.gov.au/anon/gen/fwo/<product_id>.xml
+   e.g. ftp://ftp.bom.gov.au/anon/gen/fwo/IDV17101.xml
+   ```
 5. Include this in your _skin.conf_ in the \[\[xml_files\]\] section.
-
 6. Specify for **templates** use your **_district_** file by setting **_FC_DISTRICT_** in **_\[\[local\]\]_** in **_skin.conf_**
 
    ```
-[[xml_files]]
-...
-    # District forecast files (detailed forecasts)
-    # Note that same BOM forecast pages seem to have grandfathered arrangements
-    # When looking for a Disrtict forecast page it should have a district heading
-    # over the detailed forecast text. The ID you want to then try is usually the 
-    # second ID listed at the bottom of the page.
-    #
-    # If you need help send through your location to weather@carlingfordweather.sydney
-    #
-    # The skin.conf hosted on Github has tested forecast districts.
-    # If you find a district not listed and it works OK please send through 
-    # to weather@carlingfordweather.sydney
+   [[xml_files]]
+   ...
+       # District forecast files (detailed forecasts)
+       # Note that same BOM forecast pages seem to have grandfathered arrangements
+       # When looking for a Disrtict forecast page it should have a district heading
+       # over the detailed forecast text. The ID you want to then try is usually the 
+       # second ID listed at the bottom of the page.
+       #
+       # If you need help send through your location to weather@carlingfordweather.sydney
+       #
+       # The skin.conf hosted on Github has tested forecast districts.
+       # If you find a district not listed and it works OK please send through 
+       # to weather@carlingfordweather.sydney
 
-    # NSW
-    SYDNEY = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN10064.xml
-    #CENTRAL_COAST = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11052.xml
-    #HUNTER = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11026.xml
-    #ILLAWARRA = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11027.xml
+       # NSW
+       SYDNEY = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN10064.xml
+       #CENTRAL_COAST = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11052.xml
+       #HUNTER = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11026.xml
+       #ILLAWARRA = ftp://ftp.bom.gov.au/anon/gen/fwo/IDN11027.xml
 
-    # QLD
-    #CAPRICORNIA = ftp://ftp.bom.gov.au/anon/gen/fwo/IDQ10170.xml
+       # QLD
+       #CAPRICORNIA = ftp://ftp.bom.gov.au/anon/gen/fwo/IDQ10170.xml
 
-    # SA
-    #ADELAIDE = ftp://ftp.bom.gov.au/anon/gen/fwo/IDS10034.xml
-    #MOUNT_LOFTY_RANGES = ftp://ftp.bom.gov.au/anon/gen/fwo/IDS11041.xml
-...
-[[local]]
-...
-    # Set Forecast District file from list in xml_files config node
-    # Used for Full Forecast page
-    FC_DISTRICT = SYDNEY
-```
+       # SA
+       #ADELAIDE = ftp://ftp.bom.gov.au/anon/gen/fwo/IDS10034.xml
+       #MOUNT_LOFTY_RANGES = ftp://ftp.bom.gov.au/anon/gen/fwo/IDS11041.xml
+   ...
+   [[local]]
+   ...
+      # Set Forecast District file from list in xml_files config node
+      # Used for Full Forecast page
+      FC_DISTRICT = SYDNEY
+   ```
 
 ## Warnings
 
