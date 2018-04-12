@@ -2,7 +2,7 @@ When using the Ausearch extensions or the Responsive Skin with Forecasting, you 
 
 The file is an excel spreadsheet [BOM Locations and Districts.xlsx](https://github.com/dcapslock/weewx-responsive-skin/raw/master/Aus/BOM%20Locations%20and%20Districts.xlsx)
 
-If you have the latest version of excel (2016 and above) you will be able to updated the online BOM data to include the latest locations and districts. Use _Refresh All_ on the _Data_ tab.
+If you have the latest version of excel (2016 and above) you will be able to update the online BOM data to include the latest locations and districts. Use _Refresh All_ on the _Data_ tab.
 
 The instructions in the spreadsheet are also included below.
 
