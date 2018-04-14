@@ -74,7 +74,7 @@ Each state has a localities file. The _skin.conf_ for the Responsive Skin includ
     #NT =  ftp://ftp.bom.gov.au/anon/gen/fwo/IDD10207.xml
 ```
 
-You need to specify the localities file to use in the [[local]] section in _skin.conf_
+You need to specify the localities file to use in the ```[[local]]``` section in _skin.conf_
 
    ```
 [[local]]
