@@ -108,7 +108,7 @@ Each forecast district area has a file. The _skin.conf_ for the Responsive Skin 
    e.g. ftp://ftp.bom.gov.au/anon/gen/fwo/IDV17101.xml
    ```
 5. Include this in your _skin.conf_ in the ```[[xml_files]]``` section.
-6. Specify for **templates** use your **_district_** file by setting **_FC_DISTRICT_** in ```[[local]]``` in **_skin.conf_**
+6. Specify for your **templates** to use your **_district_** file by setting **_FC_DISTRICT_** in ```[[local]]``` in **_skin.conf_**
 
    ```
    [[xml_files]]
@@ -223,6 +223,6 @@ The following is to be noted on the XML wrapper code
 The following is to be noted on the search extension code in relation to downloading the XML files
 * A default cache location of **/var/lib/weewx/aussearch** is used. You can adjust that in your skin.conf file.
 * The XML value of **next-routine-issue-time-local** under **amoc** is used to kick off downloading the next update of the forecast file after a staleness time to allow for a delay in the file being generated.
-* Adhoc updates of forecasts are sometimes provided by BOM. The code does not handle these at the moment as this would require constant checking of the file and not allowing the caching mechanism used.
+* For XML files, if a **.amoc.xml** version exists, it is used to check for an updated XML file. The **.amoc.xml** version is a small file with date/time of the latest version of the XML file. This mechanism will catch forecast updates outside of the regular twice daily issues of forecasts.
 
 For more examples look at the forecast code included in the **Responsive** skin.
