@@ -48,7 +48,7 @@ You can get the _Feels Like_ text for an apparent temperature using the **appTem
 $aus.feelslike($day.appTemp.max.raw, $day.appTemp.maxtime.raw)
 ```
 
-The _feelslike_ search function takes in the apparent temperature, and the time of day for that temperature. The above code is for the _Feels Like_ text for the maximum apparent temperature or the day.
+The _feelslike_ search function takes in the apparent temperature, and the time of day for that temperature. The above code is for the _Feels Like_ text for the maximum apparent temperature of the day.
 
 ## Forecast
 
