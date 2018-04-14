@@ -4,7 +4,7 @@ The Weewx Responsive skin has some additional 'search' extensions to allow for d
 
 Copy [aussearch.py](https://github.com/dcapslock/weewx-responsive-skin/blob/master/Aus/aussearch.py) to your weewx _user_ folder. See [Custom code and extensions](http://www.weewx.com/docs/usersguide.htm#Custom_code_or_extensions) in the weewx users guide.
 
-You will need to include in _user.aussearch.ausutils_ as a _search_list_extension_ in your skin. This is set in the _[CheetahGenerator]_ section. The Responsive skin.conf looks like below. Comment out the line including _user.aussearch.ausutils_ to use _aussearch_ in the Responsive skin.
+You will need to include in _user.aussearch.ausutils_ as a _search_list_extension_ in your skin. This is set in the ```[CheetahGenerator]``` section. The Responsive skin.conf looks like below. Comment out the line including _user.aussearch.ausutils_ to use _aussearch_ in the Responsive skin.
 
    ```
 [CheetahGenerator]
@@ -84,7 +84,7 @@ You need to specify the localities file to use in the ```[[local]]``` section in
     FC_LOCAL = NSW
 ```
 
-You then need to specify your _locality_. The comments in the configuration above gives a clue to this. You can either inspect the file to look for your _locality_ or go to your state forecast map page to see what localities are available. Once you have found your _locality_ you then set it in the \[\[localities\]\] section of _skin.conf_. (Forecast map links: [NSW](http://www.bom.gov.au/nsw/forecasts/map7day.shtml) - [VIC](http://www.bom.gov.au/vic/forecasts/map7day.shtml) - [QLD](http://www.bom.gov.au/qld/forecasts/map7day.shtml) - [SA](http://www.bom.gov.au/sa/forecasts/map7day.shtml) - [WA](http://www.bom.gov.au/wa/forecasts/map7day.shtml) - [TAS](http://www.bom.gov.au/tas/forecasts/map7day.shtml) - [ACT](http://www.bom.gov.au/act/forecasts/map7day.shtml) - [NT](http://www.bom.gov.au/nt/forecasts/map7day.shtml))
+You then need to specify your _locality_. The comments in the configuration above gives a clue to this. You can either inspect the file to look for your _locality_ or go to your state forecast map page to see what localities are available. Once you have found your _locality_ you then set it in the ```[[localities]]``` section of _skin.conf_. (Forecast map links: [NSW](http://www.bom.gov.au/nsw/forecasts/map7day.shtml) - [VIC](http://www.bom.gov.au/vic/forecasts/map7day.shtml) - [QLD](http://www.bom.gov.au/qld/forecasts/map7day.shtml) - [SA](http://www.bom.gov.au/sa/forecasts/map7day.shtml) - [WA](http://www.bom.gov.au/wa/forecasts/map7day.shtml) - [TAS](http://www.bom.gov.au/tas/forecasts/map7day.shtml) - [ACT](http://www.bom.gov.au/act/forecasts/map7day.shtml) - [NT](http://www.bom.gov.au/nt/forecasts/map7day.shtml))
    ```
 [[localities]]
     # Set index page locality. One locality which exists in the forecast 
@@ -107,8 +107,8 @@ Each forecast district area has a file. The _skin.conf_ for the Responsive Skin 
    ftp://ftp.bom.gov.au/anon/gen/fwo/<product_id>.xml
    e.g. ftp://ftp.bom.gov.au/anon/gen/fwo/IDV17101.xml
    ```
-5. Include this in your _skin.conf_ in the \[\[xml_files\]\] section.
-6. Specify for **templates** use your **_district_** file by setting **_FC_DISTRICT_** in **_\[\[local\]\]_** in **_skin.conf_**
+5. Include this in your _skin.conf_ in the ```[[xml_files]]``` section.
+6. Specify for **templates** use your **_district_** file by setting **_FC_DISTRICT_** in ```[[local]]``` in **_skin.conf_**
 
    ```
    [[xml_files]]
@@ -147,7 +147,7 @@ Each forecast district area has a file. The _skin.conf_ for the Responsive Skin 
 
 ## Warnings
 
-Each state has a Warning file. The warnings files for each state have been included in the Responsive Skin. Uncomment out your state. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly. Set your state warning file in the \[\[local\]\] as shown below.
+Each state has a Warning file. The warnings files for each state have been included in the Responsive Skin. Uncomment out your state. **Note:** Any uncommented file will be downloaded twice a day, so manage what files you use accordingly. Set your state warning file in the ```[[local]]``` as shown below.
 
    ```
 [[xml_files]]
