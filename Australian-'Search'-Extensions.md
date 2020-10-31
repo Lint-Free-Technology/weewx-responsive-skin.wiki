@@ -226,3 +226,91 @@ The following is to be noted on the search extension code in relation to downloa
 * For XML files, if a **.amoc.xml** version exists, it is used to check for an updated XML file. The **.amoc.xml** version is a small file with date/time of the latest version of the XML file. This mechanism will catch forecast updates outside of the regular twice daily issues of forecasts.
 
 For more examples look at the forecast code included in the **Responsive** skin.
+
+## Forecast Icons
+
+If you use the BOM Forecast and run your site secure https, you will notice that latest versions of Chrome will not display the forecast icons. This is because Chrome will not allow any non secure assets to be display in a secure site.
+
+To allow for custom icons to be displayed, make sure you have the latest aussearch.py (31/10/2020) and add sections below to your skin.conf. You need to specify the folder where icons files are stored on your website and the files you wish to use.
+
+There are no default file sets. You will need to create your own or source from Shutterstock. Envato Elements etc. Recommended large icon size is 48 x 48. Recommended small icon size is 24 x 24.
+
+   ```
+[[aussearch]]
+    ...
+	
+	# icons folder where any specific weather icons will be served on website
+    icons_folder = icons
+	
+    [[icons]]
+        # Set Weather Forecast Icons
+        #
+        # 1 : Sunny, 2 : Clear, 3 : Partly Cloudy, 4 : Cloudy, 5 : na, 6 : Haze, 7 : na
+        # 8 : Light Rain, 9 : Wind, 10 : Fog, 11 : Showers, 12 : Rain, 13 : Dust, 14: Frost
+        # 15 : Snow, 16: Storm, 17 : Light Showers, 18 : Heavy Showers
+
+        1 = <Sunny File>      
+        2 = <Clear File>
+        3 = <Partly Cloudy File>
+        4 = <Cloudy File>
+        5 = ''
+        6 = <Haze File>
+        7 = ''
+        8 = <Light Rain File>
+        9 = <Wind File>
+        10 = <Fog File>
+        11 = <Showers File>
+        12 = <Rain File>
+        13 = <Dust File>
+        14 = <Frost File>
+        15 = <Snow File>
+        16 = <Storm File>
+        17 = <Light Showers File>
+        18 = <Heavy Showers File>
+
+    [[iconsSml]]
+        # Set Weather Forecast Icons
+        #
+        # 1 : Sunny, 2 : Clear, 3 : Partly Cloudy, 4 : Cloudy, 5 : na, 6 : Haze, 7 : na
+        # 8 : Light Rain, 9 : Wind, 10 : Fog, 11 : Showers, 12 : Rain, 13 : Dust, 14: Frost
+        # 15 : Snow, 16: Storm, 17 : Light Showers, 18 : Heavy Showers
+
+        1 = <Sunny File>      
+        2 = <Clear File>
+        3 = <Partly Cloudy File>
+        4 = <Cloudy File>
+        5 = ''
+        6 = <Haze File>
+        7 = ''
+        8 = <Light Rain File>
+        9 = <Wind File>
+        10 = <Fog File>
+        11 = <Showers File>
+        12 = <Rain File>
+        13 = <Dust File>
+        14 = <Frost File>
+        15 = <Snow File>
+        16 = <Storm File>
+        17 = <Light Showers File>
+        18 = <Heavy Showers File>
+
+    [[rainImgs]]
+        # Set Rain Image Icons
+        #
+        # 0: 0 percent, 5 : 5 percent, 10: 10 percent, 20 : 20 percent, 30 : 30 percent, 40 : 40 percent, 50 : 50 percent
+        # 60 : 60 percent, 70: 70 percent, 80 : 80 percent, 90 : 90 percent, 95 : 95 percent, 100 : 100 percent  
+
+        0 = <0% Rain Image File>
+        5 = <5% Rain Image File>
+        10 = <10% Rain Image File>
+        20 = <20% Rain Image File>
+        30 = <30% Rain Image File>
+        40 = <40% Rain Image File>
+        50 = <50% Rain Image File>
+        60 = <60% Rain Image File>
+        70 = <70% Rain Image File>
+        80 = <80% Rain Image File>
+        90 = <90% Rain Image File>
+        95 = <95% Rain Image File>
+        100 = <100% Rain Image File>
+```
