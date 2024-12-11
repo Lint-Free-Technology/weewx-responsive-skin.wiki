@@ -233,7 +233,7 @@ If you use the BOM Forecast and run your site secure https, you will notice that
 
 To allow for custom icons to be displayed, make sure you have the latest aussearch.py (31/10/2020) and add sections below to your skin.conf. You need to specify the folder where icons files are stored on your website and the files you wish to use.
 
-There are no default file sets. You will need to create your own or source from Shutterstock. Envato Elements etc. Recommended large icon size is 48 x 48. Recommended small icon size is 24 x 24.
+As of Feb 2021, the **Responsive** skin includes default icons from https://elements.envato.com/weather-glyph-color-icon-set-YLHJN2Q which are [licensed](https://github.com/dcapslock/weewx-responsive-skin/blob/master/Responsive/icons/license_certificate_TQLVZWPUCA.txt) for this project (skin).
 
    ```
 [[aussearch]]
