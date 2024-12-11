@@ -47,5 +47,5 @@ Your could also inspect the District Forecast File and the description of the ar
     index_locality=Buladehlah
 ```
 
-14. NOTE: If you have a late version of Excel with Power Query, you can update the quries which drive all the State locality data which drive the spreadsheet
+14. NOTE: If you have a late version of Excel with Power Query, you can update the queries which drive all the State locality data which drive the spreadsheet
 
