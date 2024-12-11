@@ -27,7 +27,7 @@ The instructions in the spreadsheet are also included below.
 ![](http://darryn.capes-davis.com/wp-content/uploads/2017/04/Clipboard02.jpg)
 
 For Buladelah this is Min North Coast area, so you may name your District Forecast File MID_NORTH_COAST
-Your could also inspect the District Forecast File and the description of the area
+You could also inspect the District Forecast File and the description of the area
 
 13. In summary for Buladehlah, your skin.conf will contain
 
