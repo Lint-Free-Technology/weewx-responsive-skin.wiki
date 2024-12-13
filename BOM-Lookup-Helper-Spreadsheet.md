@@ -6,7 +6,7 @@ If you have the latest version of excel (2016 and above) you will be able to upd
 
 The instructions in the spreadsheet are also included below.
 
-![](http://darryn.capes-davis.com/wp-content/uploads/2017/04/Capture.jpg)
+![](https://github.com/dcapslock/weewx-responsive-skin/blob/2dc4ae8307e6e9a25edaf91765b297ccf47c9c77/Wiki/bom-locations-and-districts-helper-screenshot.jpg)
 
 1. Select **State**
 2. This will highlight your Locality Product and **Locality File**. There is one for each state available in Responsive skin.conf
@@ -15,7 +15,7 @@ The instructions in the spreadsheet are also included below.
 5. Once you select your locality you can then find out which District Forecast file to use
 6. Click the **Forecast Overview Link** that will direct you to a web page focussed on your locality forecast summary. (See example below)
 
-![](http://darryn.capes-davis.com/wp-content/uploads/2017/04/Clipboard01.jpg)
+![](https://github.com/dcapslock/weewx-responsive-skin/blob/2dc4ae8307e6e9a25edaf91765b297ccf47c9c77/Wiki/buladelah-forecast-example.jpg)
 
 7. Click the **'Detailed…'** Link
 8. At the bottom of the page you will see **'Product Derived from…'**, listing one or two identifiers. E.g. For Buladelah,  IDN11060 and IDN11025
@@ -24,7 +24,7 @@ The instructions in the spreadsheet are also included below.
 11. The **District Forecast File** will be generated for you. This is the file that goes in the skin.conf for the Responsive skin
 12. Although it is not important what you call your District Forecast File in skin.conf, looking at the Detailed forecast page, it should show as a bold name above the daily forecast text.
 
-![](http://darryn.capes-davis.com/wp-content/uploads/2017/04/Clipboard02.jpg)
+![](https://github.com/dcapslock/weewx-responsive-skin/blob/2dc4ae8307e6e9a25edaf91765b297ccf47c9c77/Wiki/buladelah-detailed-forecast-example.jpg)
 
 For Buladelah this is Min North Coast area, so you may name your District Forecast File MID_NORTH_COAST
 You could also inspect the District Forecast File and the description of the area
