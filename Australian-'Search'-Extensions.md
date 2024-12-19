@@ -18,7 +18,7 @@ You will need to include in _user.aussearch.ausutils_ as a _search_list_extensio
 
 Once _aussearch.py_ is part of your weewx installation, your skins will be able to reference the _$aus_ search tag.
 
-##Feels Like
+## Feels Like
 
 The _Feels Like_ extension allows for translating the apparent temperature into a description. From weewx version 3.5 onwards, the observation **appTemp** is calculated from **temperature**, **humidity** and **wind**.
 
