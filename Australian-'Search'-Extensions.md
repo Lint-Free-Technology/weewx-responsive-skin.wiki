@@ -22,7 +22,7 @@ Once _aussearch.py_ is part of your weewx installation, your skins will be able 
 
 The _Feels Like_ extension allows for translating the apparent temperature into a description. From weewx version 3.5 onwards, the observation **appTemp** is calculated from **temperature**, **humidity** and **wind**.
 
-_Feels Like_ text is derived from the Australian Bureau of Meteorology (BOM) standard text. See [BOM Weather Words](http://bom.gov.au/info/wwords) and select the **Temperature** tab. You will see that there are different words use for different climatic areas at different times of the year. The _Feels Like_ extension allows for all by using a localisation via _skin.conf_. The _skin.conf_ shown below is from the Responsive Skin and has details of how the localisation works. It is best to review this configuration information while having the [BOM Weather Words](http://bom.gov.au/info/wwords) handy.
+_Feels Like_ text is derived from the Australian Bureau of Meteorology (BOM) standard text. See [BOM Weather Words](http://bom.gov.au/info/wwords) and select the **Temperature** tab. You will see that there are different words used for different climatic areas at different times of the year. The _Feels Like_ extension allows for all by using a localisation via _skin.conf_. The _skin.conf_ shown below is from the Responsive Skin and has details of how the localisation works. It is best to review this configuration information while having the [BOM Weather Words](http://bom.gov.au/info/wwords) handy.
 
    ```
 [[feelslike]]
