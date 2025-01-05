@@ -221,7 +221,7 @@ The following is to be noted on the XML wrapper code
 * If using dot code format, and the XML node/item has a dash '-' in the name, you will need to access via a double underscore '__'. 
 
 The following is to be noted on the search extension code in relation to downloading the XML files
-* A default cache location of **/var/lib/weewx/aussearch** is used. You can adjust that in your skin.conf file.
+* A default cache location of **~/weewx-cache/aussearch** is used. You can adjust that in your skin.conf file.
 * The XML value of **next-routine-issue-time-local** under **amoc** is used to kick off downloading the next update of the forecast file after a staleness time to allow for a delay in the file being generated.
 * For XML files, if a **.amoc.xml** version exists, it is used to check for an updated XML file. The **.amoc.xml** version is a small file with date/time of the latest version of the XML file. This mechanism will catch forecast updates outside of the regular twice daily issues of forecasts.
 
