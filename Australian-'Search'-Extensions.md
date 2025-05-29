@@ -1,4 +1,4 @@
-The Weewx Responsive skin has some additional 'search' extensions to allow for display Australia 'Feels Like' description as well as display of BOM forecast information.
+The Weewx Responsive skin has some additional 'search' extensions to allow for display Australian 'Feels Like' description as well as display of BOM forecast information.
 
 ### Usage
 
