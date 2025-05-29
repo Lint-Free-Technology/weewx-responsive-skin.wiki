@@ -4,7 +4,7 @@ The Weewx Responsive skin has some additional 'search' extensions to allow for d
 
 Copy [aussearch.py](https://github.com/dcapslock/weewx-responsive-skin/blob/master/Aus/aussearch.py) to your weewx _user_ folder. See [Custom code and extensions](http://www.weewx.com/docs/usersguide.htm#Custom_code_or_extensions) in the weewx users guide.
 
-You will need to include in _user.aussearch.ausutils_ as a _search_list_extension_ in your skin. This is set in the ```[CheetahGenerator]``` section. The Responsive skin.conf looks like below. Comment out the line including _user.aussearch.ausutils_ to use _aussearch_ in the Responsive skin.
+You will need to include in _user.aussearch.ausutils_ as a _search_list_extension_ in your skin. This is set in the ```[CheetahGenerator]``` section. The Responsive skin.conf looks like below. Uncomment the line including _user.aussearch.ausutils_ to use _aussearch_ in the Responsive skin.
 
    ```
 [CheetahGenerator]
